@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f9fafb;
+  --foreground: #09090b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-heading);
+
+  --radius-md: 1.25rem;
+  --radius-lg: 1.75rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+main {
+  scroll-behavior: smooth;
+}
+
+.card {
+  border-radius: var(--radius-lg);
+  border: 1px solid rgb(228 228 231);
+  background-color: rgb(250 250 251);
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.03);
+}
+
+.card-soft {
+  border-radius: var(--radius-lg);
+  border: 1px solid rgb(228 228 231);
+  background-color: white;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.02);
+}
+
+.container-page {
+  margin-inline: auto;
+  max-width: 72rem;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .container-page {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff;
+  }
+
+  header,
+  footer,
+  nav,
+  button {
+    display: none !important;
+  }
+
+  .print-area {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+}
+
